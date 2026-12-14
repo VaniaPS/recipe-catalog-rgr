@@ -4,7 +4,7 @@
 
 Мета — реалізувати консольний застосунок для PostgreSQL із CRUD, пакетною генерацією даних, параметризованим пошуком і розділенням коду за MVC.
 
-[Звіт PDF](docs/report.pdf) · [ER-діаграма Лаб1](docs/erd-lab1.png) · [Реляційна схема Лаб1](docs/relational-lab1.png)
+[Звіт PDF](docs/report.pdf) · [Звіт Word](docs/report.docx) · [ER-діаграма Лаб1](docs/erd-lab1.png) · [Реляційна схема Лаб1](docs/relational-lab1.png)
 
 ## База даних
 
