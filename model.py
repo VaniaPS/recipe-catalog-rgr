@@ -22,7 +22,7 @@ TABLES = (
     Table("recipe_ingredients", ("recipe_id", "ingredient_id"), ("quantity",), False),
 )
 
-SQL_DIR = Path(__file__).with_name("sql")
+SQL_DIR = Path(__file__).resolve().parent
 SEARCH_FILES = ("search_by_title.sql", "search_by_ingredient.sql", "search_category_stats.sql")
 
 
