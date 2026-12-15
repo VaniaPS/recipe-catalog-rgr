@@ -56,6 +56,8 @@ class Controller:
                     self.crud(TABLES[int(choice) - 1])
             except psycopg.Error as error:
                 self.show_db_error(error)
+            except FileNotFoundError:
+                self.view.message("Потрібні SQL-файли з локального комплекту. Додайте їх поруч із model.py.")
 
     def show_db_error(self, error, deleting=False):
         if error.sqlstate == "23503":
