@@ -4,13 +4,13 @@
 
 На схемі ЛР1 та базі РГР реалізовано альтернативний Model на SQLAlchemy 2, порівняно індекси **B-tree / Hash** та перевірено тригер **AFTER INSERT OR UPDATE** для журналу публікації рецептів.
 
-**Звіт:** [PDF](report.pdf) · [DOCX для імпорту в Google Docs](report.docx). Посилання на Google Docs ще не додано: для імпорту й надання доступу потрібен вхід до навчального акаунта Google.
+**Звіт:** [Плис Іван КВ-41 — Лабораторна робота № 2 (PDF)](report.pdf).
 
 ## Запуск
 
 Перевірено на PostgreSQL 18.7, pgAdmin 4 v9.19, Python 3.13.17, SQLAlchemy 2.0.59 і Psycopg 3.3.10.
 
-1. Створіть окрему базу `recipe_catalog_lab2`. Використайте копію бази РГР з тестовими даними або послідовно виконайте в порожній базі скрипти [`01_schema_from_erd.sql`](sql/01_schema_from_erd.sql), [`01b_domain_checks.sql`](sql/01b_domain_checks.sql), [`02_test_data.sql`](sql/02_test_data.sql), [`03_rgr.sql`](sql/03_rgr.sql). У другому випадку згенеруйте 100 000 записів через пункт **5** меню.
+1. Створіть окрему базу `recipe_catalog_lab2`. Використайте копію бази РГР з тестовими даними або виконайте в порожній базі [`setup.sql`](sql/setup.sql), який завантажує схему ЛР1, початкові дані та міграцію РГР. У другому випадку згенеруйте 100 000 записів через пункт **5** меню.
 2. З каталогу `lab2` виконайте в PowerShell:
 
    ```powershell
@@ -28,6 +28,6 @@
 
 ## Перевірка частин роботи
 
-- **ORM:** [`model.py`](model.py) відображає `Category`, `Ingredient`, `Recipe`, `RecipeIngredient`; збережено `Controller` і `View` РГР. Див. [зіставлення ORM і SQL](evidence/orm-verification.txt) та [сеанс у меню](evidence/orm-console.txt). Початкові SQL-запити РГР збережено в `sql/search_*.sql`.
-- **Індекси:** `python benchmark.py` виконує [`index_queries.sql`](sql/index_queries.sql) у двох фазах, оновлює статистику, робить прогрів і п’ять повторів на фазу, записує [вимірювання](evidence/index-measurements.json) й [повні плани](evidence/explain-plans.txt). Він тимчасово прибирає/створює лише два індекси ЛР2 та відкочує DDL після вимірювань. Для ручної перевірки в pgAdmin Query Tool: у копії бази без індексів ЛР2 виконайте `ANALYZE public.recipes; ANALYZE public.categories;`, додайте `EXPLAIN (ANALYZE, BUFFERS)` перед потрібними SELECT, потім виконайте [`indexes.sql`](sql/indexes.sql) і повторіть ті самі запити. Вже наявні індекси РГР мають лишатися в обох фазах.
+- **ORM:** [`model.py`](model.py) відображає `Category`, `Ingredient`, `Recipe`, `RecipeIngredient`; збережено `Controller` і `View` РГР. Результати зіставлення та фрагмент консольного сеансу наведено в додатку А [звіту](report.pdf).
+- **Індекси:** у pgAdmin Query Tool у копії бази без індексів ЛР2 виконайте `ANALYZE public.recipes; ANALYZE public.categories;`. Додайте `EXPLAIN (ANALYZE, BUFFERS)` перед кожним потрібним SELECT із [`index_queries.sql`](sql/index_queries.sql). Далі виконайте [`indexes.sql`](sql/indexes.sql) і повторіть ті самі запити. Індекси РГР залишаються в обох фазах. Повтори вимірювань і повні плани — у додатках Б і В [звіту](report.pdf).
 - **Тригер:** виконайте [`trigger.sql`](sql/trigger.sql), далі [`trigger_checks.sql`](sql/trigger_checks.sql) у Query Tool. Для перегляду таблиці виконайте скрипт до фінального `SELECT` включно, а `ROLLBACK;` — окремо. Вкладка Messages покаже `NOTICE` про відсутній склад. Перевіряються публікація при INSERT та UPDATE, чернетка, редагування часу без зміни публікації та скасування публікації.

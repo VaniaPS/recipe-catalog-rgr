@@ -5,7 +5,7 @@
 ## Лабораторна робота № 2 — Об’єктно-реляційне відображення, індексація та тригери PostgreSQL
 
 **Варіант 14:** SQLAlchemy ORM, B-tree і Hash, тригер `AFTER INSERT OR UPDATE`.
-[Код, SQL та інструкція](lab2/README.md) · [Звіт PDF](lab2/report.pdf) · [DOCX для імпорту в Google Docs](lab2/report.docx). Посилання на Google Docs ще не додано: потрібен вхід до навчального акаунта Google.
+[Код, SQL та інструкція](lab2/README.md) · [Звіт PDF](lab2/report.pdf).
 
 ## Розрахунково-графічна робота
 
