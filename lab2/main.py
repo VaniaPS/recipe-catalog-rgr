@@ -1,10 +1,17 @@
 from getpass import getpass
 from os import getenv
+from pathlib import Path
+import sys
 
 import psycopg
 
+if not __package__:
+    # Support launching main.py directly from the lab2 folder.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from controller import Controller
-from model import Model
+from lab2.model import Model as OrmModel
+from model import Model as SqlModel
 from view import View
 
 
@@ -18,6 +25,14 @@ def main():
     }
     view = View()
     try:
+        mode = view.menu("Лабораторна робота № 2 — режим доступу до БД", {
+            "1": "SQL (Psycopg, модель РГР)",
+            "2": "ORM (SQLAlchemy)",
+            "0": "Вихід",
+        })
+        if mode == "0":
+            return 0
+        model_class = OrmModel if mode == "2" else SqlModel
         try:
             connection = psycopg.connect(**settings)
         except psycopg.OperationalError as error:
@@ -27,7 +42,7 @@ def main():
                 **settings, password=getpass("Пароль PostgreSQL: ")
             )
         with connection:
-            Controller(Model(connection), view).run()
+            Controller(model_class(connection), view).run()
     except psycopg.Error:
         view.message("Не вдалося підключитися до PostgreSQL. Перевірте налаштування.")
         return 1

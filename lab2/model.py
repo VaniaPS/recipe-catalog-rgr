@@ -1,8 +1,6 @@
 from contextlib import contextmanager
-from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
 from time import perf_counter
 
 import psycopg
@@ -17,23 +15,7 @@ from sqlalchemy.orm import (
 from sqlalchemy.orm.attributes import flag_modified
 from sqlalchemy.pool import StaticPool
 
-
-@dataclass(frozen=True)
-class Table:
-    name: str
-    keys: tuple[str, ...]
-    fields: tuple[str, ...]
-    auto_id: bool = True
-
-
-TABLES = (
-    Table("categories", ("category_id",), ("name", "description")),
-    Table("ingredients", ("ingredient_id",), ("name", "measure_unit")),
-    Table("recipes", ("recipe_id",),
-          ("title", "prep_minutes", "instructions", "category_id", "added_on", "is_published")),
-    Table("recipe_ingredients", ("recipe_id", "ingredient_id"), ("quantity",), False),
-)
-SQL_DIR = Path(__file__).resolve().parent
+from model import GENERATE_SQL
 
 
 class Base(DeclarativeBase):
@@ -182,9 +164,8 @@ class Model:
             return row
 
     def generate(self, count):
-        statement = (SQL_DIR / "generate.sql").read_text(encoding="utf-8")
         with self._session() as session:
-            result = session.connection().exec_driver_sql(statement, {"count": count})
+            result = session.connection().exec_driver_sql(GENERATE_SQL, {"count": count})
             return dict(result.mappings().one())
 
     def search(self, number, params):
