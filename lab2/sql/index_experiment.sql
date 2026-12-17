@@ -1,3 +1,8 @@
+-- 1. Оновити статистику в копії бази РГР без індексів ЛР2.
+ANALYZE public.recipes;
+ANALYZE public.categories;
+
+-- 2. Виконати Q1–Q5 по одному з префіксом EXPLAIN (ANALYZE, BUFFERS).
 -- Q1: пошук рецепта за точною назвою.
 SELECT recipe_id, title, prep_minutes
 FROM public.recipes
@@ -32,3 +37,10 @@ FROM public.recipes AS r
 JOIN public.categories AS c USING (category_id)
 WHERE r.title IN ('Тестовий рецепт 10', 'Тестовий рецепт 1000', 'Тестовий рецепт 99999')
 ORDER BY r.prep_minutes, r.recipe_id;
+
+-- 3. Додати індекси й повторити Q1–Q5 з тими самими параметрами.
+CREATE INDEX lab2_recipes_prep_id_btree
+    ON public.recipes USING btree (prep_minutes, recipe_id);
+
+CREATE INDEX lab2_recipes_title_hash
+    ON public.recipes USING hash (title);
